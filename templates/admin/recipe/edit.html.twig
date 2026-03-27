@@ -1,0 +1,9 @@
+{% extends 'admin/admin.html.twig' %}
+{% block title "Editer la récette : " ~ recipe.title %}
+{% block body %}
+    <h1>{{ recipe.title }}</h1>
+    <img class="w-50" src="{{ vich_uploader_asset(recipe, 'thumbnailFile') }}" alt="">
+    <turbo-frame id="recipe_{{ recipe.id }}">
+        {{ form(form, {action: path('admin.recipe.edit', {id: recipe.id})}) }}
+    </turbo-frame>
+{% endblock %}
